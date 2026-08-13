@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Portofolio — Ridho Robani</title>
+  <meta name="description" content="Portofolio elegan dan unik — front-end & product design." />
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#0f1724; --card:#0b1220; --muted:#9aa4b2; --accent1:#7c3aed; --accent2:#ec4899;
+      --glass: rgba(255,255,255,0.04);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial; background:radial-gradient(1200px 600px at 10% 10%, rgba(124,58,237,0.12), transparent), linear-gradient(180deg,#071025 0%, #071427 50%, #04111b 100%); color:#e6eef8; -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+      -webkit-tap-highlight-color:transparent;
+    }
+
+    /* layout */
+    .wrap{max-width:1100px;margin:48px auto;padding:28px}
+    header{display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{display:flex;align-items:center;gap:14px}
+    .logo{width:54px;height:54px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent1),var(--accent2));box-shadow:0 8px 30px rgba(124,58,237,0.12), inset 0 -6px 14px rgba(255,255,255,0.03)}
+    .logo svg{filter:drop-shadow(0 6px 18px rgba(124,58,237,0.14))}
+    h1.small{margin:0;font-weight:800;font-size:16px;letter-spacing:-0.2px}
+    .subtitle{margin:0;font-size:12px;color:var(--muted)}
+
+    nav{display:flex;gap:10px;align-items:center}
+    .nav-btn{background:transparent;border:0;color:var(--muted);padding:10px 12px;border-radius:10px;font-weight:600;cursor:pointer;transition:all .28s}
+    .nav-btn:hover{color:#fff;transform:translateY(-2px)}
+    .cta{padding:10px 14px;border-radius:12px;background:linear-gradient(90deg,var(--accent1),var(--accent2));color:white;border:0;font-weight:700;cursor:pointer;box-shadow:0 10px 30px rgba(236,72,153,0.12)}
+
+    /* hero */
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:28px;margin-top:36px;align-items:center}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:18px;padding:28px;border:1px solid rgba(255,255,255,0.04);backdrop-filter:blur(8px)}
+    .intro h2{font-size:36px;margin:0;line-height:1.02}
+    .intro p{color:var(--muted);margin-top:10px;max-width:60ch}
+    .chips{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+    .chip{padding:8px 10px;border-radius:999px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.03);font-size:13px;color:var(--muted)}
+
+    /* profile card side */
+    .profile{padding:20px;border-radius:16px;background:linear-gradient(135deg,rgba(255,255,255,0.02),transparent);display:flex;flex-direction:column;gap:16px}
+    .avatar{width:100%;height:220px;border-radius:12px;background:linear-gradient(120deg, rgba(124,58,237,0.12), rgba(236,72,153,0.08));display:grid;place-items:center;font-weight:800;font-size:40px;color:rgba(255,255,255,0.95)}
+    .meta{display:flex;justify-content:space-between;align-items:center}
+    .meta .big{font-weight:700}
+    .socials{display:flex;gap:8px}
+    .icon{width:40px;height:40px;border-radius:10px;background:rgba(255,255,255,0.03);display:grid;place-items:center}
+
+    /* projects */
+    .section{margin-top:36px}
+    .section h3{margin:0;font-size:20px}
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:18px}
+    .proj{padding:18px;border-radius:14px;background:linear-gradient(180deg, rgba(255,255,255,0.015), rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.03);transition:transform .28s,box-shadow .28s}
+    .proj:hover{transform:translateY(-8px);box-shadow:0 30px 60px rgba(2,6,23,0.6)}
+    .proj .tag{font-size:12px;color:var(--muted)}
+    .proj h4{margin:8px 0 6px}
+    .proj p{font-size:13px;color:var(--muted);margin:0}
+
+    /* skills */
+    .skills{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px}
+    .skill{padding:10px 12px;border-radius:10px;background:rgba(255,255,255,0.02);font-weight:600;color:var(--muted)}
+
+    /* contact */
+    .contact-grid{display:grid;grid-template-columns:1fr 420px;gap:18px;margin-top:18px}
+    .form{display:flex;flex-direction:column;gap:12px}
+    input,textarea{padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit}
+    .send{padding:12px;border-radius:12px;border:0;background:linear-gradient(90deg,var(--accent1),var(--accent2));font-weight:700;color:white;cursor:pointer}
+
+    footer{margin-top:36px;text-align:center;color:var(--muted);font-size:13px}
+
+    /* tiny animations */
+    .float{animation:float 6s ease-in-out infinite}
+    @keyframes float{0%{transform:translateY(0)}50%{transform:translateY(-8px)}100%{transform:translateY(0)}}
+
+    /* responsive */
+    @media (max-width:1000px){
+      .hero{grid-template-columns:1fr}
+      .profile{order:-1}
+      .grid-3{grid-template-columns:repeat(2,1fr)}
+      .contact-grid{grid-template-columns:1fr}
+    }
+    @media (max-width:640px){
+      .grid-3{grid-template-columns:1fr}
+      .wrap{margin:20px auto;padding:16px}
+      .intro h2{font-size:28px}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo" aria-hidden>
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M3 12.5L9.5 6L15 11L21 5" stroke="#fff" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="small">Ridho Robani</h1>
+          <div class="subtitle">Frontend Engineer • Product-minded Designer</div>
+        </div>
+      </div>
+
+      <nav>
+        <button class="nav-btn" onclick="scrollToSection('about')">About</button>
+        <button class="nav-btn" onclick="scrollToSection('projects')">Projects</button>
+        <button class="nav-btn" onclick="scrollToSection('contact')">Contact</button>
+        <button class="cta" onclick="downloadResume()">Download Resume</button>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="card intro">
+          <h2>Portofolio <span style="background:linear-gradient(90deg,var(--accent1),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent">unik</span> & elegan</h2>
+          <p>Aku membuat antarmuka yang cepat, mudah dipahami, dan punya sentuhan visual yang kuat. Fokus: performa, aksesibilitas, dan pengalaman produk yang memikat.</p>
+
+          <div class="chips">
+            <div class="chip">React • Tailwind • Vite</div>
+            <div class="chip">Design Systems</div>
+            <div class="chip">Micro-interactions</div>
+            <div class="chip">A11y</div>
+          </div>
+
+          <div style="margin-top:22px;display:flex;gap:12px;align-items:center">
+            <button class="cta" onclick="scrollToSection('projects')">Lihat Project</button>
+            <button class="nav-btn" onclick="scrollToSection('contact')">Ajak Ngobrol</button>
+          </div>
+
+          <div style="margin-top:22px;display:flex;gap:12px;align-items:center">
+            <div style="padding:10px;border-radius:12px;background:rgba(255,255,255,0.02);display:flex;flex-direction:column">
+              <div style="font-size:12px;color:var(--muted)">Experience</div>
+              <div style="font-weight:800">6+ Tahun</div>
+            </div>
+            <div style="padding:10px;border-radius:12px;background:rgba(255,255,255,0.02);display:flex;flex-direction:column">
+              <div style="font-size:12px;color:var(--muted)">Clients</div>
+              <div style="font-weight:800">40+</div>
+            </div>
+            <div style="padding:10px;border-radius:12px;background:rgba(255,255,255,0.02);display:flex;flex-direction:column">
+              <div style="font-size:12px;color:var(--muted)">Open Source</div>
+              <div style="font-weight:800">12 repo</div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="card profile float">
+          <div class="avatar">RR</div>
+
+          <div class="meta">
+            <div>
+              <div style="font-size:13px;color:var(--muted)">Role</div>
+              <div class="big">Design + Frontend</div>
+            </div>
+            <div style="text-align:right">
+              <div style="font-size:13px;color:var(--muted)">Location</div>
+              <div class="big">Jakarta</div>
+            </div>
+          </div>
+
+          <div>
+            <div style="font-size:12px;color:var(--muted)">Contact</div>
+            <div style="font-weight:700">hello@youremail.com</div>
+          </div>
+
+          <div style="display:flex;gap:8px;margin-top:6px" class="socials">
+            <a class="icon" href="#" title="Github">G</a>
+            <a class="icon" href="#" title="LinkedIn">in</a>
+            <a class="icon" href="#" title="Dribbble">D</a>
+          </div>
+        </aside>
+      </section>
+
+      <section id="about" class="section">
+        <div class="card">
+          <h3>Tentang Saya</h3>
+          <p style="color:var(--muted);margin-top:10px;max-width:70ch">Seorang frontend engineer dan product-minded designer yang percaya setiap keputusan visual harus didukung alasan produk. Saya suka merancang sistem yang dapat diskalakan dan interaksi mikro yang membuat pengalaman terasa halus dan menyenangkan.</p>
+
+          <div style="display:flex;gap:20px;margin-top:18px;align-items:center;flex-wrap:wrap">
+            <div style="min-width:180px">
+              <div style="font-size:12px;color:var(--muted)">Tools</div>
+              <div style="font-weight:700">Figma • React • Vite • Framer</div>
+            </div>
+            <div style="min-width:180px">
+              <div style="font-size:12px;color:var(--muted)">Specialty</div>
+              <div style="font-weight:700">Design Systems • Performance • Accessibility</div>
+            </div>
+            <div>
+              <div style="font-size:12px;color:var(--muted)">Availability</div>
+              <div style="font-weight:700">Open for contract & remote collaboration</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="projects" class="section">
+        <h3>Selected Projects</h3>
+        <div class="grid-3">
+          <article class="proj">
+            <div class="tag">Design & Frontend</div>
+            <h4>Visually Rich Analytics</h4>
+            <p>Dashboard interaktif dengan visualisasi data real-time, export PDF, dan responsive-first UX.</p>
+          </article>
+
+          <article class="proj">
+            <div class="tag">Product</div>
+            <h4>Micro SaaS Onboarding</h4>
+            <p>Onboarding yang dipersonalisasi untuk meningkatkan activation funnel 38% selama 3 bulan.</p>
+          </article>
+
+          <article class="proj">
+            <div class="tag">Open Source</div>
+            <h4>Design Tokens Kit</h4>
+            <p>Toolkit sederhana untuk menyinkronkan tokens antara Figma dan codebase using JSON + CSS variables.</p>
+          </article>
+        </div>
+
+        <div style="margin-top:18px" class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap">
+            <div>
+              <div style="font-size:12px;color:var(--muted)">Skills</div>
+              <div class="skills">
+                <div class="skill">HTML</div>
+                <div class="skill">CSS</div>
+                <div class="skill">JavaScript</div>
+                <div class="skill">React</div>
+                <div class="skill">Design Systems</div>
+              </div>
+            </div>
+            <div style="text-align:right">
+              <div style="font-size:12px;color:var(--muted)">Recent</div>
+              <div style="font-weight:700">Design System for Studio One</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" class="section">
+        <h3>Contact</h3>
+        <div class="contact-grid">
+          <div class="card">
+            <div style="font-size:13px;color:var(--muted)">Office</div>
+            <div style="font-weight:700;margin-top:8px">Jakarta, Indonesia</div>
+            <p style="color:var(--muted);margin-top:12px">Kalau mau langsung, kirim email: <strong>hello@youremail.com</strong> atau isi form sebelah kanan.</p>
+
+            <div style="margin-top:12px;display:flex;gap:10px">
+              <button class="nav-btn" onclick="window.open('mailto:hello@youremail.com')">Email</button>
+              <button class="nav-btn" onclick="window.open('#')">LinkedIn</button>
+            </div>
+          </div>
+
+          <form class="card form" onsubmit="sendMsg(event)">
+            <input type="text" id="name" placeholder="Nama lengkap" required />
+            <input type="email" id="email" placeholder="email@contoh.com" required />
+            <textarea id="message" rows="6" placeholder="Ceritakan project singkatnya..." required></textarea>
+            <div style="display:flex;gap:12px;align-items:center;justify-content:space-between">
+              <button type="submit" class="send">Kirim Pesan</button>
+              <div style="color:var(--muted);font-size:13px">atau hubungi langsung via email</div>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <footer>
+        © <span id="yr"></span> Ridho Robani • Crafted with care • Jakarta • <span style="color:var(--muted);font-weight:600">GMT+7</span>
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    document.getElementById('yr').textContent = new Date().getFullYear();
+    function scrollToSection(id){
+      const el = document.getElementById(id);
+      if(!el) return window.scrollTo({top:0,behavior:'smooth'});
+      el.scrollIntoView({behavior:'smooth',block:'start'});
+    }
+
+    function sendMsg(e){
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const msg = document.getElementById('message').value.trim();
+      if(!name||!email||!msg){alert('Mohon isi semua kolom.');return}
+      const subject = encodeURIComponent('Contact dari ' + name);
+      const body = encodeURIComponent('Nama: ' + name + '\nEmail: ' + email + '\n\n' + msg);
+      window.location.href = `mailto:hello@youremail.com?subject=${subject}&body=${body}`;
+    }
+
+    function downloadResume(){
+      const text = `Resume - Ridho Robani\n\nProfil:\nFrontend Engineer & Product-minded Designer.\n\nSkills:\n- HTML, CSS, JS, React\n- Design Systems, Accessibility\n\nContact: hello@youremail.com`;
+      const blob = new Blob([text], {type:'text/plain'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url; a.download = 'resume-ridho-robani.txt'; a.click(); URL.revokeObjectURL(url);
+    }
+  </script>
+</body>
+</html>
